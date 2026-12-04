@@ -5,3 +5,13 @@
 // - A função para listar todos os pontos de coleta.
 // - A organização dos dados para utilização no mapa.
 // - Futuramente, a comunicação com a API para cadastrar e consultar pontos.
+
+
+// Importa os pontos demonstrativos do arquivo JSON.
+// O caminho sobe uma pasta (Services -> src) e entra em dados-demo.
+import pontosDemo from "../dados-demo/pontos.json";
+
+// Retorna a lista de pontos disponíveis.
+export function listarPontos() {
+  return pontosDemo;
+}
