@@ -1,5 +1,5 @@
-import TesteIndexedDB from "./offline/TesteIndexedDB";
+import FormularioColeta from "./Pages/Coletas/FormularioColeta";
 
 export default function App() {
-  return <TesteIndexedDB />;
+  return <FormularioColeta />;
 }
