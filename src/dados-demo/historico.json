@@ -1,0 +1,1015 @@
+[
+  {
+    "codigoAmostra": "AQR-20261125-P01-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-25T08:20:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-25T08:30:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 6.9
+      },
+      {
+        "dataHora": "2026-11-25T08:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-11-25T08:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.8
+      },
+      {
+        "dataHora": "2026-11-25T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 25
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261125-P04-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-25T09:10:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-25T09:20:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.2
+      },
+      {
+        "dataHora": "2026-11-25T09:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.1
+      },
+      {
+        "dataHora": "2026-11-25T09:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.6
+      },
+      {
+        "dataHora": "2026-11-25T09:50:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26
+      },
+      {
+        "dataHora": "2026-11-25T11:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual corrigido",
+        "campo": "cloroResidual",
+        "valorAnterior": 1.1,
+        "valorNovo": 1.0
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261125-P09-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-25T10:00:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-25T11:00:00",
+        "usuario": "Carlos",
+        "acao": "Amostra enviada ao laboratório",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261126-P02-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-26T08:30:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-26T08:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.0
+      },
+      {
+        "dataHora": "2026-11-26T08:50:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-11-26T09:00:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 6.8
+      },
+      {
+        "dataHora": "2026-11-26T09:05:00",
+        "usuario": "Marina",
+        "acao": "Alerta de turbidez alta registrado",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-26T09:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.5
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261126-P05-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-26T09:40:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-26T09:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.4
+      },
+      {
+        "dataHora": "2026-11-26T10:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.9
+      },
+      {
+        "dataHora": "2026-11-26T10:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.4
+      },
+      {
+        "dataHora": "2026-11-26T10:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 27
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261126-P06-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-26T10:30:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-26T11:15:00",
+        "usuario": "Ana",
+        "acao": "Amostra enviada ao laboratório",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261127-P03-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-27T08:15:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-27T08:25:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 6.8
+      },
+      {
+        "dataHora": "2026-11-27T08:35:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-11-27T08:45:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 4.2
+      },
+      {
+        "dataHora": "2026-11-27T08:55:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 25.5
+      },
+      {
+        "dataHora": "2026-11-27T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez corrigido",
+        "campo": "turbidez",
+        "valorAnterior": 4.2,
+        "valorNovo": 4.6
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261127-P07-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-27T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-27T09:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.1
+      },
+      {
+        "dataHora": "2026-11-27T09:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.3
+      },
+      {
+        "dataHora": "2026-11-27T09:30:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.7
+      },
+      {
+        "dataHora": "2026-11-27T09:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.2
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261127-P10-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-27T10:15:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261128-P01-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-28T11:00:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-28T11:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 6.6
+      },
+      {
+        "dataHora": "2026-11-28T11:20:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-11-28T11:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 1.1
+      },
+      {
+        "dataHora": "2026-11-28T11:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 25.4
+      },
+      {
+        "dataHora": "2026-11-28T12:00:00",
+        "usuario": "Ana",
+        "acao": "Observação corrigida",
+        "campo": "observacoes",
+        "valorAnterior": "Coleta normal",
+        "valorNovo": "Coleta normal, sem odor"
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261128-P04-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-28T08:40:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-28T08:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.3
+      },
+      {
+        "dataHora": "2026-11-28T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.2
+      },
+      {
+        "dataHora": "2026-11-28T09:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.5
+      },
+      {
+        "dataHora": "2026-11-28T09:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 25.8
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261128-P08-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-28T09:30:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-28T10:00:00",
+        "usuario": "Ana",
+        "acao": "Amostra enviada ao laboratório",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261129-P11-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-29T08:30:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-29T08:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.5
+      },
+      {
+        "dataHora": "2026-11-29T08:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.6
+      },
+      {
+        "dataHora": "2026-11-29T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.9
+      },
+      {
+        "dataHora": "2026-11-29T09:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 24.9
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261130-P02-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-30T08:10:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-30T08:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.2
+      },
+      {
+        "dataHora": "2026-11-30T08:30:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-11-30T08:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 7.5
+      },
+      {
+        "dataHora": "2026-11-30T08:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.8
+      },
+      {
+        "dataHora": "2026-11-30T08:50:00",
+        "usuario": "Marina",
+        "acao": "Alerta de turbidez alta registrado",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261130-P06-001",
+    "eventos": [
+      {
+        "dataHora": "2026-11-30T09:00:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-11-30T09:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.0
+      },
+      {
+        "dataHora": "2026-11-30T09:20:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.0
+      },
+      {
+        "dataHora": "2026-11-30T09:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.3
+      },
+      {
+        "dataHora": "2026-11-30T09:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261201-P03-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-01T08:00:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-01T08:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 6.9
+      },
+      {
+        "dataHora": "2026-12-01T08:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-12-01T08:30:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 3.1
+      },
+      {
+        "dataHora": "2026-12-01T08:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 24.7
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261201-P04-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-01T09:30:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-01T09:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.0
+      },
+      {
+        "dataHora": "2026-12-01T09:50:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.9
+      },
+      {
+        "dataHora": "2026-12-01T10:00:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.7
+      },
+      {
+        "dataHora": "2026-12-01T10:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 25.1
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261201-P04-002",
+    "eventos": [
+      {
+        "dataHora": "2026-12-01T15:00:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-01T15:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.1
+      },
+      {
+        "dataHora": "2026-12-01T15:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.8
+      },
+      {
+        "dataHora": "2026-12-01T15:30:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.6
+      },
+      {
+        "dataHora": "2026-12-01T15:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 27.4
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261201-P09-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-01T10:45:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-01T10:55:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.4
+      },
+      {
+        "dataHora": "2026-12-01T11:05:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.5
+      },
+      {
+        "dataHora": "2026-12-01T11:15:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.4
+      },
+      {
+        "dataHora": "2026-12-01T11:25:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.5
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P01-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T10:20:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P03-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T11:00:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-02T11:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.0
+      },
+      {
+        "dataHora": "2026-12-02T11:20:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 0.0
+      },
+      {
+        "dataHora": "2026-12-02T11:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 2.8
+      },
+      {
+        "dataHora": "2026-12-02T11:40:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.6
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P05-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T13:30:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-02T13:40:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.3
+      },
+      {
+        "dataHora": "2026-12-02T13:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.1
+      },
+      {
+        "dataHora": "2026-12-02T14:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.5
+      },
+      {
+        "dataHora": "2026-12-02T14:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.9
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P07-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T08:20:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-02T09:00:00",
+        "usuario": "Carlos",
+        "acao": "Amostra enviada ao laboratório",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P10-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T08:50:00",
+        "usuario": "Ana",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-02T09:00:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.6
+      },
+      {
+        "dataHora": "2026-12-02T09:10:00",
+        "usuario": "Ana",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.4
+      },
+      {
+        "dataHora": "2026-12-02T09:20:00",
+        "usuario": "Ana",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.8
+      },
+      {
+        "dataHora": "2026-12-02T09:30:00",
+        "usuario": "Ana",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 27.9
+      },
+      {
+        "dataHora": "2026-12-02T10:00:00",
+        "usuario": "Ana",
+        "acao": "Resultado de pH corrigido",
+        "campo": "ph",
+        "valorAnterior": 7.6,
+        "valorNovo": 7.4
+      }
+    ]
+  },
+  {
+    "codigoAmostra": "AQR-20261202-P11-001",
+    "eventos": [
+      {
+        "dataHora": "2026-12-02T09:40:00",
+        "usuario": "Carlos",
+        "acao": "Coleta registrada",
+        "campo": null,
+        "valorAnterior": null,
+        "valorNovo": null
+      },
+      {
+        "dataHora": "2026-12-02T09:50:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de pH informado",
+        "campo": "ph",
+        "valorAnterior": null,
+        "valorNovo": 7.0
+      },
+      {
+        "dataHora": "2026-12-02T10:00:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de cloro residual informado",
+        "campo": "cloroResidual",
+        "valorAnterior": null,
+        "valorNovo": 1.0
+      },
+      {
+        "dataHora": "2026-12-02T10:10:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de turbidez informado",
+        "campo": "turbidez",
+        "valorAnterior": null,
+        "valorNovo": 0.6
+      },
+      {
+        "dataHora": "2026-12-02T10:20:00",
+        "usuario": "Carlos",
+        "acao": "Resultado de temperatura informado",
+        "campo": "temperatura",
+        "valorAnterior": null,
+        "valorNovo": 26.1
+      }
+    ]
+  }
+]
