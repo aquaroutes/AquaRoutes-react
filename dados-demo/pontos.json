@@ -1,0 +1,123 @@
+[
+  {
+    "id": "1",
+    "codigoPonto": "P01",
+    "nome": "Poco branco",
+    "tipoReservatorio": null,
+    "tipoAgua": "poco",
+    "latitude": -5.637117,
+    "longitude": -35.660687,
+    "referencia": "ponto de captação próximo à unidade de saúde.",
+    "status": "pendente"
+  },
+  {
+    "id": "2",
+    "codigoPonto": "P02",
+    "nome": "Rio Apodi",
+    "tipoReservatorio": "Rio",
+    "tipoAgua": "bruta",
+    "latitude": -4.992896,
+    "longitude": -37.128732,
+    "referencia": "ponto de coleta de água bruta.",
+    "status": "atrasado"
+  },
+  {
+    "id": "3",
+    "codigoPonto": "P03",
+    "nome": "Rio Piranhas",
+    "tipoReservatorio": "Rio",
+    "tipoAgua": "bruta",
+    "latitude": -5.72161,
+    "longitude": -36.907307,
+    "referencia": "ponto de coleta de água bruta.",
+    "status": "pendente"
+  },
+  {
+    "id": "4",
+    "codigoPonto": "P04",
+    "nome": "Acude de Micarlo",
+    "tipoReservatorio": "Acude",
+    "tipoAgua": "tratada",
+    "latitude": -6.0704437,
+    "longitude": -35.4671907,
+    "referencia": "Açude de Micarlo, comunidade de Pitombeira.",
+    "status": "pendente"
+  },
+  {
+    "id": "5",
+    "codigoPonto": "P05",
+    "nome": "Escola Amiguinhos de Jesus",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -4.985408,
+    "longitude": -37.153042,
+    "referencia": "Caixa d'agua no alto do morro",
+    "status": "pendente"
+  },
+  {
+    "id": "6",
+    "codigoPonto": "P06",
+    "nome": "Escola Municipal Sagrado Coração de Jesus",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -4.983966,
+    "longitude": -37.151753,
+    "referencia": "Perto da ponte de madeira",
+    "status": "atrasado"
+  },
+  {
+    "id": "7",
+    "codigoPonto": "P07",
+    "nome": "Escola Municipal Alcinda Pinheiro Costa",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -4.952829,
+    "longitude": -37.147966,
+    "referencia": "Comunidade de Barra, zona rural de Grossos.",
+    "status": "pendente"
+  },
+  {
+    "id": "8",
+    "codigoPonto": "P08",
+    "nome": "Escola Municipal Professora Geralda Cruz",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -4.95475,
+    "longitude": -37.129518,
+    "referencia": "Portao cinza, rua sem saida",
+    "status": "atrasado"
+  },
+  {
+    "id": "9",
+    "codigoPonto": "P09",
+    "nome": "Escola Estadual Nestor Lima",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -5.811731,
+    "longitude": -35.212016,
+    "referencia": "Em frente à praça da comunidade.",
+    "status": "pendente"
+  },
+  {
+    "id": "10",
+    "codigoPonto": "P10",
+    "nome": "Escola Estadual Myriam Coeli",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -5.736278,
+    "longitude": -35.265424,
+    "referencia": "Entrada da vila",
+    "status": "pendente"
+  },
+  {
+    "id": "11",
+    "codigoPonto": "P11",
+    "nome": "Escola Estadual Prof Maria Nalva Xavier Albuquerque",
+    "tipoReservatorio": "Escola",
+    "tipoAgua": "tratada",
+    "latitude": -5.727128,
+    "longitude": -35.24609,
+    "referencia": "Ao lado da quadra esportiva",
+    "status": "pendente"
+  }
+]
