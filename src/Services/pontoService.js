@@ -8,7 +8,7 @@
 
 
 // Importa os pontos demonstrativos do arquivo JSON.
-// O caminho sobe uma pasta (Services -> src) e entra em dados-demo.
+// O caminho sobe duas pastas (Services -> src -> raiz) e entra em dados-demo.
 import pontosDemo from "../../dados-demo/pontos.json";
 // Retorna a lista de pontos disponíveis.
 export function listarPontos() {

@@ -1,4 +1,3 @@
-
 // Este arquivo é responsável por exibir o mapa dos pontos de coleta de água.
 //
 // Nele são realizadas as seguintes funcionalidades:
@@ -20,13 +19,7 @@ import { useEffect } from "react";
 // Marker: cria um marcador para representar um ponto de coleta.
 // Popup: exibe uma janela com informações ao clicar em um marcador.
 // useMap: permite acessar e controlar o mapa dentro de um componente.
-import {
-  MapContainer,
-  TileLayer,
-  Marker,
-  Popup,
-  useMap,
-} from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 
 // Importa o arquivo CSS do Leaflet.
 // Ele contém os estilos necessários para exibir corretamente o mapa,
@@ -39,6 +32,9 @@ import "leaflet/dist/leaflet.css";
 // Atualmente, os dados são carregados do arquivo pontos.json.
 // Futuramente, o serviço poderá buscar os dados pela API.
 import { listarPontos } from "../../Services/pontoService";
+
+// Importa o hook responsável por obter a localização geográfica do usuário.
+import useGeolocalizacao from "./useGeolocalizacao";
 
 // Cria um componente auxiliar chamado AjustarMapa.
 //
@@ -84,6 +80,66 @@ function AjustarMapa({ pontos }) {
   return null;
 }
 
+// Componente responsável por centralizar o mapa na localização do usuário.
+function CentralizarLocalizacao({ localizacao }) {
+  // Obtém acesso ao mapa criado pelo MapContainer.
+  const mapa = useMap();
+
+  // Executa uma ação quando a localização do usuário é atualizada.
+  useEffect(() => {
+    // Verifica se as coordenadas do usuário já estão disponíveis.
+    if (localizacao) {
+      // Centraliza o mapa na posição atual do usuário.
+      // O número 16 representa o nível de aproximação.
+      mapa.setView([localizacao.latitude, localizacao.longitude], 16);
+    }
+  }, [localizacao, mapa]);
+
+  // Não precisa exibir elementos próprios na tela.
+  return null;
+}
+
+// Cria uma função responsável por calcular a distância
+// entre a localização atual do funcionário e um ponto de coleta.
+//
+// Ela recebe quatro informações:
+// latitude1 e longitude1: coordenadas do funcionário.
+// latitude2 e longitude2: coordenadas do ponto de coleta.
+//
+// O resultado será retornado em quilômetros.
+function calcularDistancia(latitude1, longitude1, latitude2, longitude2) {
+  // Define o raio médio da Terra em quilômetros.
+  // Esse valor é utilizado na fórmula de Haversine.
+  const raioTerra = 6371;
+
+  // Converte a latitude do funcionário de graus para radianos.
+  const lat1 = (latitude1 * Math.PI) / 180;
+
+  // Converte a latitude do ponto de coleta de graus para radianos.
+  const lat2 = (latitude2 * Math.PI) / 180;
+
+  // Calcula a diferença entre as latitudes em radianos.
+  const diferencaLat = ((latitude2 - latitude1) * Math.PI) / 180;
+
+  // Calcula a diferença entre as longitudes em radianos.
+  const diferencaLon = ((longitude2 - longitude1) * Math.PI) / 180;
+
+  // Aplica a fórmula de Haversine para calcular
+  // a distância entre as duas coordenadas geográficas.
+  const a =
+    Math.sin(diferencaLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(diferencaLon / 2) ** 2;
+
+  // Calcula o valor necessário para obter a distância final.
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  // Multiplica pelo raio da Terra para obter a distância em quilômetros.
+  const distancia = raioTerra * c;
+
+  // Retorna a distância calculada.
+  return distancia;
+}
+
 // Cria o componente principal MapaPontos.
 //
 // Esse componente é responsável por reunir o mapa,
@@ -95,89 +151,101 @@ function MapaPontos() {
   // A variável pontos recebe a lista completa disponibilizada pelo serviço.
   const pontos = listarPontos();
 
+  // Utiliza o hook para acessar a localização, o carregamento,
+  // possíveis erros e a função que solicita o GPS.
+  const { localizacao, carregando, erro, obterLocalizacao } =
+    useGeolocalizacao();
+
   // O return define os elementos que serão exibidos na página.
   return (
-    // MapContainer cria a área principal do mapa.
-    <MapContainer
-      // center define as coordenadas iniciais do mapa.
-      // O primeiro valor representa a latitude.
-      // O segundo valor representa a longitude.
-      // Essa posição é utilizada inicialmente antes do ajuste automático.
-      center={[-5.91, -35.26]}
+    <>
+      {/* Botão que solicita a localização atual do usuário. */}
+      <button onClick={obterLocalizacao}>Minha localização</button>
 
-      // zoom define o nível de aproximação inicial do mapa.
-      // Quanto maior o número, mais aproximada será a visualização.
-      zoom={12}
+      {/* Informa quando o navegador está buscando a localização. */}
+      {carregando && <p>Buscando sua localização...</p>}
 
-      // scrollWheelZoom permite aproximar e afastar o mapa
-      // utilizando a roda de rolagem do mouse.
-      // true significa que essa funcionalidade está ativada.
-      scrollWheelZoom={true}
+      {/* Exibe uma mensagem caso aconteça algum erro. */}
+      {erro && <p>{erro}</p>}
 
-      // style define as dimensões da área do mapa.
-      // height: "70vh" significa 70% da altura da área visível da tela.
-      // width: "100%" significa que o mapa ocupará toda a largura disponível.
-      style={{ height: "70vh", width: "100%" }}
-    >
-      {/* TileLayer carrega as imagens que formam o mapa. */}
-      <TileLayer
-        // attribution informa os créditos dos dados utilizados.
-        // Neste caso, os dados cartográficos são fornecidos pelo OpenStreetMap.
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      {/* MapContainer cria a área principal do mapa. */}
+      <MapContainer
+        center={[-5.91, -35.26]}
+        zoom={12}
+        scrollWheelZoom={true}
+        style={{ height: "70vh", width: "100%" }}
+      >
+        {/* Carrega as imagens que formam o mapa. */}
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
 
-        // url informa o endereço utilizado para buscar as imagens do mapa.
-        //
-        // {s}: representa o servidor de imagens escolhido pelo Leaflet.
-        // {z}: representa o nível de zoom.
-        // {x}: representa a posição horizontal do bloco do mapa.
-        // {y}: representa a posição vertical do bloco do mapa.
-        //
-        // O Leaflet substitui esses valores automaticamente
-        // para carregar os blocos correspondentes à região visualizada.
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+        {/* Ajusta o mapa para mostrar todos os pontos demonstrativos. */}
+        <AjustarMapa pontos={pontos} />
 
-      {/* AjustarMapa recebe a lista de pontos e enquadra o mapa
-          para que todos os marcadores possam ser visualizados. */}
-      <AjustarMapa pontos={pontos} />
+        {/* Centraliza o mapa quando a localização do usuário é obtida. */}
+        <CentralizarLocalizacao localizacao={localizacao} />
 
-      {/* pontos.map() percorre todos os pontos recebidos pelo serviço. */}
-      {pontos.map((ponto) => (
-        // Marker cria um marcador para representar cada ponto no mapa.
-        <Marker
-          // key identifica cada marcador de forma única para o React.
-          // ponto.id é utilizado porque cada ponto possui seu próprio identificador.
-          key={ponto.id}
+        {/* Cria um marcador na posição atual do usuário. */}
+        {localizacao && (
+          <Marker position={[localizacao.latitude, localizacao.longitude]}>
+            <Popup>Você está aqui!</Popup>
+          </Marker>
+        )}
 
-          // position define a localização geográfica do marcador.
-          // O primeiro valor é a latitude e o segundo é a longitude.
-          position={[ponto.latitude, ponto.longitude]}
-        >
-          {/* Popup cria uma janela de informações.
-              Ela aparece quando o usuário clica no marcador. */}
-          <Popup>
-            {/* Exibe o nome do ponto de coleta em destaque. */}
-            <strong>{ponto.nome}</strong>
+        {/* Percorre todos os pontos recebidos pelo serviço. */}
+        {pontos.map((ponto) => (
+          <Marker key={ponto.id} position={[ponto.latitude, ponto.longitude]}>
+            {/* Exibe as informações do ponto ao clicar no marcador. */}
+            <Popup>
+              {/* Mostra o nome do ponto de coleta. */}
+              <strong>{ponto.nome}</strong>
+              <br />
+              {/* Mostra o tipo de água do ponto. */}
+              Tipo de água: {ponto.tipoAgua}
+              <br />
+              {/* Mostra o status atual do ponto. */}
+              Status: {ponto.status}
+              <br />
+              {/* Mostra a referência ou localização descritiva do ponto. */}
+              Referência: {ponto.referencia}
+              {/* Verifica se a localização do funcionário já foi obtida pelo GPS. */}
+              {localizacao && (
+                <>
+                  <br />
+                  {/* Exibe a distância entre o funcionário e o ponto de coleta. */}
+                  Distância:{" "}
+                  {(() => {
+                    // Chama a função calcularDistancia() enviando:
+                    // - Latitude do funcionário.
+                    // - Longitude do funcionário.
+                    // - Latitude do ponto de coleta.
+                    // - Longitude do ponto de coleta.
+                    const distancia = calcularDistancia(
+                      localizacao.latitude,
+                      localizacao.longitude,
+                      Number(ponto.latitude),
+                      Number(ponto.longitude),
+                    );
 
-            {/* br quebra a linha para organizar as informações do popup. */}
-            <br />
+                    // Se a distância for menor que 1 quilômetro,
+                    // converte o resultado para metros.
+                    if (distancia < 1) {
+                      return `${Math.round(distancia * 1000)} metros`;
+                    }
 
-            {/* Exibe o tipo de água cadastrado para o ponto. */}
-            Tipo de água: {ponto.tipoAgua}
-
-            <br />
-
-            {/* Exibe o status atual do ponto de coleta. */}
-            Status: {ponto.status}
-
-            <br />
-
-            {/* Exibe a referência ou localização descritiva do ponto. */}
-            Referência: {ponto.referencia}
-          </Popup>
-        </Marker>
-      ))}
-    </MapContainer>
+                    // Se a distância for igual ou maior que 1 quilômetro,
+                    // mostra o resultado em quilômetros com duas casas decimais.
+                    return `${distancia.toFixed(2)} km`;
+                  })()}
+                </>
+              )}
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </>
   );
 }
 
