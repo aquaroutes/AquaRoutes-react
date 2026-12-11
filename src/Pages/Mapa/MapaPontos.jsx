@@ -7,10 +7,10 @@
 // - Exibição de informações básicas ao clicar em um marcador.
 // - Ajuste automático do mapa para visualizar todos os pontos.
 
-// Importa o useEffect do React.
-// Ele permite executar uma ação quando determinados valores mudam.
-// Neste arquivo, será utilizado para ajustar a visualização do mapa.
-import { useEffect } from "react";
+// Importa os hooks necessários do React.
+// useEffect executa ações quando valores mudam.
+// useState guarda o texto digitado na busca.
+import { useEffect, useState } from "react";
 
 // Importa os componentes necessários da biblioteca React Leaflet.
 //
@@ -140,16 +140,70 @@ function calcularDistancia(latitude1, longitude1, latitude2, longitude2) {
   return distancia;
 }
 
-// Cria o componente principal MapaPontos.
+// Abre o Google Maps para mostrar o caminho até um ponto de coleta.
 //
+// A função recebe:
+// - ponto: contém as coordenadas do ponto de coleta que será o destino.
+// - localizacao: contém as coordenadas atuais do funcionário, caso o GPS esteja disponível.
+function abrirComoChegar(ponto, localizacao) {
+  // Define as coordenadas do ponto de coleta como destino.
+  const destino = `${ponto.latitude},${ponto.longitude}`;
+
+  // Cria os parâmetros necessários para abrir a rota no Google Maps.
+  const parametros = new URLSearchParams({
+    api: "1",
+    destination: destino,
+  });
+
+  // Verifica se a localização do funcionário foi obtida pelo GPS.
+  if (localizacao) {
+    // Se estiver disponível, utiliza a posição do funcionário como origem.
+    parametros.set(
+      "origin",
+      `${localizacao.latitude},${localizacao.longitude}`,
+    );
+  }
+
+  // Monta o endereço do Google Maps com os parâmetros da rota.
+  // Quando não há GPS disponível, o Google Maps poderá utilizar
+  // a localização atual do dispositivo como ponto de partida.
+  const url = `https://www.google.com/maps/dir/?${parametros.toString()}`;
+
+  // Abre o Google Maps em uma nova aba do navegador.
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+// Cria o componente principal MapaPontos.
 // Esse componente é responsável por reunir o mapa,
 // os pontos de coleta e as informações exibidas nos marcadores.
 function MapaPontos() {
   // Chama a função listarPontos() para obter os pontos de coleta.
-  //
   // Atualmente, essa função retorna os dados do arquivo pontos.json.
   // A variável pontos recebe a lista completa disponibilizada pelo serviço.
   const pontos = listarPontos();
+
+  // Guarda o texto digitado pelo funcionário no campo de busca.
+  const [busca, setBusca] = useState("");
+
+  // Filtra os pontos conforme o nome ou código informado.
+  const pontosFiltrados = pontos.filter((ponto) => {
+    // Remove espaços extras e transforma o texto em letras minúsculas.
+    // Isso permite pesquisar sem diferenciar letras maiúsculas e minúsculas.
+    const termoBusca = busca.trim().toLowerCase();
+
+    // Verifica se o nome do ponto contém o texto pesquisado.
+    const nomeCorresponde = String(ponto.nome ?? "")
+      .toLowerCase()
+      .includes(termoBusca);
+
+    // Verifica se o código do ponto contém o texto pesquisado.
+    const codigoCorresponde = String(ponto.codigoPonto ?? "")
+      .toLowerCase()
+      .includes(termoBusca);
+
+    // Mantém o ponto na lista se o nome ou o código corresponder à busca.
+    return nomeCorresponde || codigoCorresponde;
+  });
 
   // Utiliza o hook para acessar a localização, o carregamento,
   // possíveis erros e a função que solicita o GPS.
@@ -157,11 +211,22 @@ function MapaPontos() {
     useGeolocalizacao();
 
   // O return define os elementos que serão exibidos na página.
+
   return (
     <>
       {/* Botão que solicita a localização atual do usuário. */}
       <button onClick={obterLocalizacao}>Minha localização</button>
 
+      {/* Campo utilizado para pesquisar pontos pelo nome ou código. */}
+      <input
+        type="text"
+        placeholder="Buscar ponto pelo nome ou código..."
+        value={busca}
+        onChange={(evento) => setBusca(evento.target.value)}
+      />
+
+      {/* Informa quando nenhum ponto corresponde à pesquisa. */}
+      {pontosFiltrados.length === 0 && <p>Nenhum ponto encontrado.</p>}
       {/* Informa quando o navegador está buscando a localização. */}
       {carregando && <p>Buscando sua localização...</p>}
 
@@ -181,8 +246,8 @@ function MapaPontos() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Ajusta o mapa para mostrar todos os pontos demonstrativos. */}
-        <AjustarMapa pontos={pontos} />
+        {/* Ajusta o mapa conforme os pontos encontrados na busca. */}
+        <AjustarMapa pontos={pontosFiltrados} />
 
         {/* Centraliza o mapa quando a localização do usuário é obtida. */}
         <CentralizarLocalizacao localizacao={localizacao} />
@@ -210,6 +275,14 @@ function MapaPontos() {
               <br />
               {/* Mostra a referência ou localização descritiva do ponto. */}
               Referência: {ponto.referencia}
+              <br />
+              {/* Abre o Google Maps para mostrar a rota até este ponto.
+                Utiliza o GPS do funcionário como origem, se disponível.
+                Caso contrário, o Google Maps poderá utilizar a localização
+                atual do dispositivo. */}
+              <button onClick={() => abrirComoChegar(ponto, localizacao)}>
+                Como chegar
+              </button>
               {/* Verifica se a localização do funcionário já foi obtida pelo GPS. */}
               {localizacao && (
                 <>

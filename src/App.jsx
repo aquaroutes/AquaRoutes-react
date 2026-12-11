@@ -1,13 +1,42 @@
+
+import { useState } from "react";
+
 import MapaPontos from "./Pages/Mapa/MapaPontos";
+import CadastroPonto from "./Pages/Mapa/CadastroPonto";
 
 // Componente principal da aplicação.
-// Durante o teste, ele exibe diretamente o mapa.
+// Controla qual tela será exibida: mapa ou cadastro.
 function App() {
-  return <MapaPontos />;
+  // Guarda o nome da tela que está sendo exibida.
+  // Por padrão, a aplicação começa mostrando o mapa.
+  const [telaAtual, setTelaAtual] = useState("mapa");
+
+  return (
+    <main>
+      {/* Menu para alternar entre o mapa e o cadastro. */}
+      <nav>
+        <button onClick={() => setTelaAtual("mapa")}>
+          Ver mapa
+        </button>
+
+        <button onClick={() => setTelaAtual("cadastro")}>
+          Cadastrar ponto
+        </button>
+      </nav>
+
+      {/* Exibe o componente correspondente à tela selecionada. */}
+      {telaAtual === "mapa" ? (
+        <MapaPontos />
+      ) : (
+        <CadastroPonto />
+      )}
+    </main>
+  );
 }
 
-// Exporta o componente para ser utilizado pelo React.
+// Exporta o componente principal para ser utilizado pelo React.
 export default App;
+
 
 
 // import { useState } from 'react'
