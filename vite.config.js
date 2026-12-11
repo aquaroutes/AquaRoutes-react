@@ -2,7 +2,6 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(), 
@@ -11,14 +10,17 @@ export default defineConfig({
     manifest: {
       name: 'AquaRoutes',
       short_name: 'AquaRoutes',
+      description: 'Coleta de amostras de água.',
       start_url: '/',
       display: 'standalone',
-      theme_color: 'falarcomlivia',
-      background_color: 'falarcomlivia',
-      icons: [
-        { src: 'favicon.ico', sizes: '192x192', type: 'image/x-icon' },
-        { src: 'favicon.ico', sizes: '512x512', type: 'image/x-icon' },
-      ],
+      theme_color: '#0B5C8A',
+      background_color: '#F5F9FB', 
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          // Versão que o Android pode recortar em círculo sem cortar o desenho.
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
     }
   })],
 })
