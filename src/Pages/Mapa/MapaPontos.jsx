@@ -1,223 +1,213 @@
 // Este arquivo é responsável por exibir o mapa dos pontos de coleta de água.
 //
-// Nele são realizadas as seguintes funcionalidades:
+// Funcionalidades:
 // - Exibição do mapa utilizando Leaflet e OpenStreetMap.
-// - Leitura dos pontos de coleta por meio do serviço pontoService.js.
-// - Criação de marcadores para cada ponto cadastrado.
-// - Exibição de informações básicas ao clicar em um marcador.
-// - Ajuste automático do mapa para visualizar todos os pontos.
+// - Leitura dos pontos por meio do serviço pontoService.js.
+// - Marcadores coloridos conforme o status de cada ponto.
+// - Exibição de informações ao clicar em um marcador.
+// - Ajuste automático do mapa para visualizar os pontos.
+// - Localização atual do funcionário por meio do GPS.
+// - Cálculo da distância entre o funcionário e os pontos.
+// - Navegação até os pontos utilizando o Google Maps.
+// - Busca de pontos pelo nome ou código.
+// - Filtros por tipo de água e status.
 
-// Importa os hooks necessários do React.
-// useEffect executa ações quando valores mudam.
-// useState guarda o texto digitado na busca.
 import { useEffect, useState } from "react";
 
-// Importa os componentes necessários da biblioteca React Leaflet.
-//
-// MapContainer: cria a área onde o mapa será exibido.
-// TileLayer: carrega as imagens que formam o mapa.
-// Marker: cria um marcador para representar um ponto de coleta.
-// Popup: exibe uma janela com informações ao clicar em um marcador.
-// useMap: permite acessar e controlar o mapa dentro de um componente.
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 
-// Importa o arquivo CSS do Leaflet.
-// Ele contém os estilos necessários para exibir corretamente o mapa,
-// os marcadores, os popups e os controles de navegação.
+// Importa o Leaflet para criar marcadores personalizados.
+import L from "leaflet";
+
+// Importa os estilos necessários para exibir o mapa.
 import "leaflet/dist/leaflet.css";
 
-// Importa a função listarPontos do serviço pontoService.js.
-//
-// Essa função é responsável por fornecer a lista de pontos de coleta.
-// Atualmente, os dados são carregados do arquivo pontos.json.
-// Futuramente, o serviço poderá buscar os dados pela API.
+// Importa o serviço responsável por fornecer os pontos.
 import { listarPontos } from "../../Services/pontoService";
 
-// Importa o hook responsável por obter a localização geográfica do usuário.
+// Importa o hook responsável pelo GPS.
 import useGeolocalizacao from "./useGeolocalizacao";
 
-// Cria um componente auxiliar chamado AjustarMapa.
-//
-// Sua responsabilidade é ajustar automaticamente a visualização do mapa
-// para que todos os pontos de coleta sejam exibidos na tela.
-//
-// A propriedade pontos recebe a lista de pontos enviada pelo componente MapaPontos.
+// Cria marcadores coloridos conforme o status do ponto.
+function criarIconeStatus(status) {
+  // Define uma cor para cada status.
+  const cores = {
+    visitado_hoje: "#2eaf58", // Verde.
+    pendente: "#3388ff", // Azul.
+    atrasado: "#e53935", // Vermelho.
+  };
+
+  // Utiliza azul caso o status não seja reconhecido.
+  const cor = cores[status] || "#3388ff";
+
+  // Cria o marcador personalizado.
+  return L.divIcon({
+    className: "marcador-status",
+
+    // Define a aparência circular do marcador.
+    html: `
+      <div style="
+        background-color: ${cor};
+        width: 18px;
+        height: 18px;
+        border: 3px solid white;
+        border-radius: 50%;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      "></div>
+    `,
+
+    // Define o tamanho e o posicionamento do marcador.
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+    popupAnchor: [0, -12],
+  });
+}
+
+// Ajusta automaticamente o mapa para mostrar os pontos filtrados.
 function AjustarMapa({ pontos }) {
-  // useMap permite acessar o mapa criado pelo MapContainer.
-  // A variável mapa será utilizada para controlar sua visualização.
+  // Obtém acesso ao mapa.
   const mapa = useMap();
 
-  // useEffect executa o ajuste quando a lista de pontos ou o mapa muda.
+  // Executa o ajuste quando a lista de pontos muda.
   useEffect(() => {
-    // Verifica se existe pelo menos um ponto na lista.
-    // Isso evita tentar ajustar o mapa quando não há coordenadas disponíveis.
+    // Verifica se existem pontos para exibir.
     if (pontos.length > 0) {
-      // Percorre a lista de pontos utilizando map().
-      //
-      // Para cada ponto, cria um novo par de coordenadas:
-      // [latitude, longitude].
-      //
-      // O Leaflet utiliza essa ordem para posicionar os marcadores.
+      // Obtém as coordenadas de todos os pontos.
       const coordenadas = pontos.map((ponto) => [
-        ponto.latitude,
-        ponto.longitude,
+        Number(ponto.latitude),
+        Number(ponto.longitude),
       ]);
 
-      // fitBounds ajusta o enquadramento do mapa para incluir
-      // todas as coordenadas recebidas.
-      //
-      // padding adiciona um espaço de 30 pixels nas bordas,
-      // evitando que os marcadores fiquem encostados nos limites do mapa.
+      // Ajusta o mapa para mostrar todos os pontos.
       mapa.fitBounds(coordenadas, { padding: [30, 30] });
     }
-
-    // Esta lista informa ao React quando o efeito deve ser executado novamente.
-    // O ajuste será refeito caso a lista de pontos ou a instância do mapa mude.
   }, [pontos, mapa]);
 
-  // Retorna null porque este componente não precisa exibir elementos na tela.
-  // Ele apenas executa o ajuste da visualização do mapa.
   return null;
 }
 
-// Componente responsável por centralizar o mapa na localização do usuário.
+// Centraliza o mapa na localização atual do funcionário.
 function CentralizarLocalizacao({ localizacao }) {
-  // Obtém acesso ao mapa criado pelo MapContainer.
+  // Obtém acesso ao mapa.
   const mapa = useMap();
 
-  // Executa uma ação quando a localização do usuário é atualizada.
+  // Executa a centralização quando a localização muda.
   useEffect(() => {
-    // Verifica se as coordenadas do usuário já estão disponíveis.
     if (localizacao) {
-      // Centraliza o mapa na posição atual do usuário.
-      // O número 16 representa o nível de aproximação.
       mapa.setView([localizacao.latitude, localizacao.longitude], 16);
     }
   }, [localizacao, mapa]);
 
-  // Não precisa exibir elementos próprios na tela.
   return null;
 }
 
-// Cria uma função responsável por calcular a distância
-// entre a localização atual do funcionário e um ponto de coleta.
-//
-// Ela recebe quatro informações:
-// latitude1 e longitude1: coordenadas do funcionário.
-// latitude2 e longitude2: coordenadas do ponto de coleta.
-//
-// O resultado será retornado em quilômetros.
+// Calcula a distância entre o funcionário e um ponto de coleta.
+// Utiliza a fórmula de Haversine e retorna o resultado em quilômetros.
 function calcularDistancia(latitude1, longitude1, latitude2, longitude2) {
   // Define o raio médio da Terra em quilômetros.
-  // Esse valor é utilizado na fórmula de Haversine.
   const raioTerra = 6371;
 
-  // Converte a latitude do funcionário de graus para radianos.
+  // Converte as latitudes de graus para radianos.
   const lat1 = (latitude1 * Math.PI) / 180;
-
-  // Converte a latitude do ponto de coleta de graus para radianos.
   const lat2 = (latitude2 * Math.PI) / 180;
 
-  // Calcula a diferença entre as latitudes em radianos.
+  // Calcula as diferenças entre as coordenadas.
   const diferencaLat = ((latitude2 - latitude1) * Math.PI) / 180;
-
-  // Calcula a diferença entre as longitudes em radianos.
   const diferencaLon = ((longitude2 - longitude1) * Math.PI) / 180;
 
-  // Aplica a fórmula de Haversine para calcular
-  // a distância entre as duas coordenadas geográficas.
+  // Aplica a fórmula de Haversine.
   const a =
     Math.sin(diferencaLat / 2) ** 2 +
     Math.cos(lat1) * Math.cos(lat2) * Math.sin(diferencaLon / 2) ** 2;
 
-  // Calcula o valor necessário para obter a distância final.
+  // Calcula o valor necessário para obter a distância.
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-  // Multiplica pelo raio da Terra para obter a distância em quilômetros.
-  const distancia = raioTerra * c;
-
-  // Retorna a distância calculada.
-  return distancia;
+  // Calcula a distância final em quilômetros.
+  return raioTerra * c;
 }
 
-// Abre o Google Maps para mostrar o caminho até um ponto de coleta.
-//
-// A função recebe:
-// - ponto: contém as coordenadas do ponto de coleta que será o destino.
-// - localizacao: contém as coordenadas atuais do funcionário, caso o GPS esteja disponível.
+// Abre o Google Maps para mostrar a rota até um ponto de coleta.
 function abrirComoChegar(ponto, localizacao) {
-  // Define as coordenadas do ponto de coleta como destino.
+  // Define as coordenadas do ponto como destino.
   const destino = `${ponto.latitude},${ponto.longitude}`;
 
-  // Cria os parâmetros necessários para abrir a rota no Google Maps.
+  // Cria os parâmetros da rota.
   const parametros = new URLSearchParams({
     api: "1",
     destination: destino,
   });
 
-  // Verifica se a localização do funcionário foi obtida pelo GPS.
+  // Se o GPS estiver disponível, utiliza a localização como origem.
   if (localizacao) {
-    // Se estiver disponível, utiliza a posição do funcionário como origem.
     parametros.set(
       "origin",
       `${localizacao.latitude},${localizacao.longitude}`,
     );
   }
 
-  // Monta o endereço do Google Maps com os parâmetros da rota.
-  // Quando não há GPS disponível, o Google Maps poderá utilizar
-  // a localização atual do dispositivo como ponto de partida.
+  // Monta o endereço do Google Maps.
   const url = `https://www.google.com/maps/dir/?${parametros.toString()}`;
 
-  // Abre o Google Maps em uma nova aba do navegador.
+  // Abre a rota em uma nova aba.
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-// Cria o componente principal MapaPontos.
-// Esse componente é responsável por reunir o mapa,
-// os pontos de coleta e as informações exibidas nos marcadores.
+// Componente principal responsável por exibir o mapa.
 function MapaPontos() {
-  // Chama a função listarPontos() para obter os pontos de coleta.
-  // Atualmente, essa função retorna os dados do arquivo pontos.json.
-  // A variável pontos recebe a lista completa disponibilizada pelo serviço.
+  // Obtém a lista completa de pontos disponibilizada pelo serviço.
   const pontos = listarPontos();
 
-  // Guarda o texto digitado pelo funcionário no campo de busca.
+  // Guarda o texto digitado no campo de busca.
   const [busca, setBusca] = useState("");
 
-  // Filtra os pontos conforme o nome ou código informado.
+  // Guarda o tipo de água selecionado.
+  const [filtroTipoAgua, setFiltroTipoAgua] = useState("");
+
+  // Guarda o status selecionado.
+  const [filtroStatus, setFiltroStatus] = useState("");
+
+  // Filtra os pontos conforme a busca e os filtros selecionados.
   const pontosFiltrados = pontos.filter((ponto) => {
-    // Remove espaços extras e transforma o texto em letras minúsculas.
-    // Isso permite pesquisar sem diferenciar letras maiúsculas e minúsculas.
+    // Remove espaços extras e transforma a pesquisa em letras minúsculas.
     const termoBusca = busca.trim().toLowerCase();
 
-    // Verifica se o nome do ponto contém o texto pesquisado.
+    // Verifica se o nome corresponde à pesquisa.
     const nomeCorresponde = String(ponto.nome ?? "")
       .toLowerCase()
       .includes(termoBusca);
 
-    // Verifica se o código do ponto contém o texto pesquisado.
+    // Verifica se o código corresponde à pesquisa.
     const codigoCorresponde = String(ponto.codigoPonto ?? "")
       .toLowerCase()
       .includes(termoBusca);
 
-    // Mantém o ponto na lista se o nome ou o código corresponder à busca.
-    return nomeCorresponde || codigoCorresponde;
+    // Verifica se o tipo de água corresponde ao filtro.
+    const tipoAguaCorresponde =
+      filtroTipoAgua === "" || ponto.tipoAgua === filtroTipoAgua;
+
+    // Verifica se o status corresponde ao filtro.
+    const statusCorresponde =
+      filtroStatus === "" || ponto.status === filtroStatus;
+
+    // O ponto precisa corresponder à busca e aos dois filtros.
+    return (
+      (nomeCorresponde || codigoCorresponde) &&
+      tipoAguaCorresponde &&
+      statusCorresponde
+    );
   });
 
-  // Utiliza o hook para acessar a localização, o carregamento,
-  // possíveis erros e a função que solicita o GPS.
+  // Obtém os dados e as funções do hook de geolocalização.
   const { localizacao, carregando, erro, obterLocalizacao } =
     useGeolocalizacao();
-
-  // O return define os elementos que serão exibidos na página.
 
   return (
     <>
       {/* Botão que solicita a localização atual do usuário. */}
       <button onClick={obterLocalizacao}>Minha localização</button>
 
-      {/* Campo utilizado para pesquisar pontos pelo nome ou código. */}
+      {/* Campo de busca por nome ou código do ponto. */}
       <input
         type="text"
         placeholder="Buscar ponto pelo nome ou código..."
@@ -225,15 +215,44 @@ function MapaPontos() {
         onChange={(evento) => setBusca(evento.target.value)}
       />
 
+      {/* Filtro para selecionar o tipo de água. */}
+      <label htmlFor="filtroTipoAgua">Filtrar por tipo de água:</label>
+
+      <select
+        id="filtroTipoAgua"
+        value={filtroTipoAgua}
+        onChange={(evento) => setFiltroTipoAgua(evento.target.value)}
+      >
+        <option value="">Todos os tipos</option>
+        <option value="tratada">Tratada</option>
+        <option value="bruta">Bruta</option>
+        <option value="poco">Poço</option>
+      </select>
+
+      {/* Filtro para selecionar o status dos pontos. */}
+      <label htmlFor="filtroStatus">Filtrar por status:</label>
+
+      <select
+        id="filtroStatus"
+        value={filtroStatus}
+        onChange={(evento) => setFiltroStatus(evento.target.value)}
+      >
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="atrasado">Atrasado</option>
+        <option value="visitado_hoje">Visitado hoje</option>
+      </select>
+
       {/* Informa quando nenhum ponto corresponde à pesquisa. */}
       {pontosFiltrados.length === 0 && <p>Nenhum ponto encontrado.</p>}
+
       {/* Informa quando o navegador está buscando a localização. */}
       {carregando && <p>Buscando sua localização...</p>}
 
-      {/* Exibe uma mensagem caso aconteça algum erro. */}
+      {/* Exibe uma mensagem caso aconteça algum erro no GPS. */}
       {erro && <p>{erro}</p>}
 
-      {/* MapContainer cria a área principal do mapa. */}
+      {/* Cria a área principal do mapa. */}
       <MapContainer
         center={[-5.91, -35.26]}
         zoom={12}
@@ -246,22 +265,27 @@ function MapaPontos() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Ajusta o mapa conforme os pontos encontrados na busca. */}
+        {/* Ajusta o mapa para mostrar os pontos encontrados. */}
         <AjustarMapa pontos={pontosFiltrados} />
 
-        {/* Centraliza o mapa quando a localização do usuário é obtida. */}
+        {/* Centraliza o mapa quando a localização é obtida. */}
         <CentralizarLocalizacao localizacao={localizacao} />
 
-        {/* Cria um marcador na posição atual do usuário. */}
+        {/* Cria um marcador na posição atual do funcionário. */}
         {localizacao && (
           <Marker position={[localizacao.latitude, localizacao.longitude]}>
             <Popup>Você está aqui!</Popup>
           </Marker>
         )}
 
-        {/* Percorre todos os pontos recebidos pelo serviço. */}
-        {pontos.map((ponto) => (
-          <Marker key={ponto.id} position={[ponto.latitude, ponto.longitude]}>
+        {/* Percorre os pontos e cria um marcador para cada um. */}
+        {pontosFiltrados.map((ponto) => (
+          <Marker
+            key={ponto.id}
+            position={[Number(ponto.latitude), Number(ponto.longitude)]}
+            // Define a cor do marcador conforme o status do ponto.
+            icon={criarIconeStatus(ponto.status)}
+          >
             {/* Exibe as informações do ponto ao clicar no marcador. */}
             <Popup>
               {/* Mostra o nome do ponto de coleta. */}
@@ -273,28 +297,20 @@ function MapaPontos() {
               {/* Mostra o status atual do ponto. */}
               Status: {ponto.status}
               <br />
-              {/* Mostra a referência ou localização descritiva do ponto. */}
+              {/* Mostra a referência do ponto. */}
               Referência: {ponto.referencia}
               <br />
-              {/* Abre o Google Maps para mostrar a rota até este ponto.
-                Utiliza o GPS do funcionário como origem, se disponível.
-                Caso contrário, o Google Maps poderá utilizar a localização
-                atual do dispositivo. */}
+              {/* Abre o Google Maps para mostrar a rota até o ponto. */}
               <button onClick={() => abrirComoChegar(ponto, localizacao)}>
                 Como chegar
               </button>
-              {/* Verifica se a localização do funcionário já foi obtida pelo GPS. */}
+              {/* Exibe a distância somente quando o GPS está disponível. */}
               {localizacao && (
                 <>
                   <br />
-                  {/* Exibe a distância entre o funcionário e o ponto de coleta. */}
                   Distância:{" "}
                   {(() => {
-                    // Chama a função calcularDistancia() enviando:
-                    // - Latitude do funcionário.
-                    // - Longitude do funcionário.
-                    // - Latitude do ponto de coleta.
-                    // - Longitude do ponto de coleta.
+                    // Calcula a distância entre o funcionário e o ponto.
                     const distancia = calcularDistancia(
                       localizacao.latitude,
                       localizacao.longitude,
@@ -302,14 +318,12 @@ function MapaPontos() {
                       Number(ponto.longitude),
                     );
 
-                    // Se a distância for menor que 1 quilômetro,
-                    // converte o resultado para metros.
+                    // Mostra em metros quando a distância for menor que 1 km.
                     if (distancia < 1) {
                       return `${Math.round(distancia * 1000)} metros`;
                     }
 
-                    // Se a distância for igual ou maior que 1 quilômetro,
-                    // mostra o resultado em quilômetros com duas casas decimais.
+                    // Mostra em quilômetros quando a distância for maior ou igual a 1 km.
                     return `${distancia.toFixed(2)} km`;
                   })()}
                 </>
@@ -322,7 +336,5 @@ function MapaPontos() {
   );
 }
 
-// Exporta o componente MapaPontos.
-// Isso permite que outros arquivos, como App.jsx,
-// importem e utilizem o mapa na aplicação.
+// Exporta o componente para ser utilizado em outros arquivos.
 export default MapaPontos;
