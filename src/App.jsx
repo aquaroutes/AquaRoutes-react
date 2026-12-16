@@ -4,38 +4,113 @@ import { useState } from "react";
 import MapaPontos from "./Pages/Mapa/MapaPontos";
 import CadastroPonto from "./Pages/Mapa/CadastroPonto";
 
+// Define os valores iniciais dos campos do formulário de cadastro.
+const formularioInicial = {
+  nome: "",
+  tipoReservatorio: "",
+  tipoAgua: "",
+  latitude: "",
+  longitude: "",
+  referencia: "",
+  status: "pendente",
+};
+
 // Componente principal da aplicação.
-// Controla qual tela será exibida: mapa ou cadastro.
+// Controla qual tela será exibida e compartilha os dados entre os componentes.
 function App() {
-  // Guarda o nome da tela que está sendo exibida.
-  // Por padrão, a aplicação começa mostrando o mapa.
+  // Guarda a tela atualmente exibida.
+  // A aplicação começa mostrando o mapa.
   const [telaAtual, setTelaAtual] = useState("mapa");
+
+  // Armazena as coordenadas selecionadas pelo usuário no mapa.
+  const [coordenadasSelecionadas, setCoordenadasSelecionadas] =
+    useState(null);
+
+  // Controla se o mapa está no modo de seleção de coordenadas.
+  const [modoSelecao, setModoSelecao] = useState(false);
+
+  // Guarda os dados do formulário mesmo quando o usuário troca de tela.
+  const [formulario, setFormulario] = useState(formularioInicial);
+
+  // Ativa o modo de seleção e abre a tela do mapa.
+  function escolherNoMapa() {
+    setModoSelecao(true);
+    setTelaAtual("mapa");
+  }
+
+  // Recebe as coordenadas escolhidas pelo usuário ao clicar no mapa.
+  function selecionarCoordenadas(coordenadas) {
+    // Armazena as coordenadas selecionadas.
+    setCoordenadasSelecionadas(coordenadas);
+
+    // Preenche os campos de latitude e longitude do formulário.
+    setFormulario((anterior) => ({
+      ...anterior,
+      latitude: String(coordenadas.latitude),
+      longitude: String(coordenadas.longitude),
+    }));
+
+    // Desativa o modo de seleção.
+    setModoSelecao(false);
+
+    // Retorna para a tela de cadastro.
+    setTelaAtual("cadastro");
+  }
+
+  // Limpa as coordenadas anteriores depois que um ponto é cadastrado.
+  function concluirCadastro() {
+    setCoordenadasSelecionadas(null);
+  }
 
   return (
     <main>
-      {/* Menu para alternar entre o mapa e o cadastro. */}
+      {/* Menu responsável pela navegação entre as telas. */}
       <nav>
-        <button onClick={() => setTelaAtual("mapa")}>
+        {/* Exibe o mapa e desativa o modo de seleção. */}
+        <button
+          onClick={() => {
+            setModoSelecao(false);
+            setTelaAtual("mapa");
+          }}
+        >
           Ver mapa
         </button>
 
-        <button onClick={() => setTelaAtual("cadastro")}>
+        {/* Abre o formulário para cadastrar um novo ponto. */}
+        <button
+          onClick={() => {
+            setModoSelecao(false);
+            setTelaAtual("cadastro");
+          }}
+        >
           Cadastrar ponto
         </button>
       </nav>
 
-      {/* Exibe o componente correspondente à tela selecionada. */}
+      {/* Verifica qual tela deve ser exibida. */}
       {telaAtual === "mapa" ? (
-        <MapaPontos />
+        // Exibe o mapa e envia as propriedades necessárias para selecionar coordenadas.
+        <MapaPontos
+          modoSelecao={modoSelecao}
+          onSelecionarCoordenadas={selecionarCoordenadas}
+        />
       ) : (
-        <CadastroPonto />
+        // Exibe o formulário e compartilha seus dados com o componente principal.
+        <CadastroPonto
+          formulario={formulario}
+          setFormulario={setFormulario}
+          coordenadasSelecionadas={coordenadasSelecionadas}
+          onEscolherNoMapa={escolherNoMapa}
+          onCadastroConcluido={concluirCadastro}
+        />
       )}
     </main>
   );
 }
 
-// Exporta o componente principal para ser utilizado pelo React.
+// Exporta o componente principal para iniciar a aplicação.
 export default App;
+
 
 
 

@@ -1,3 +1,4 @@
+
 // Este arquivo é responsável por exibir o mapa dos pontos de coleta de água.
 //
 // Funcionalidades:
@@ -11,10 +12,18 @@
 // - Navegação até os pontos utilizando o Google Maps.
 // - Busca de pontos pelo nome ou código.
 // - Filtros por tipo de água e status.
+// - Seleção de coordenadas para cadastro por meio de clique no mapa.
 
 import { useEffect, useState } from "react";
 
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
 
 // Importa o Leaflet para criar marcadores personalizados.
 import L from "leaflet";
@@ -64,12 +73,17 @@ function criarIconeStatus(status) {
 }
 
 // Ajusta automaticamente o mapa para mostrar os pontos filtrados.
-function AjustarMapa({ pontos }) {
+function AjustarMapa({ pontos, modoSelecao }) {
   // Obtém acesso ao mapa.
   const mapa = useMap();
 
   // Executa o ajuste quando a lista de pontos muda.
   useEffect(() => {
+    // Não altera a visualização enquanto o usuário escolhe um local.
+    if (modoSelecao) {
+      return;
+    }
+
     // Verifica se existem pontos para exibir.
     if (pontos.length > 0) {
       // Obtém as coordenadas de todos os pontos.
@@ -81,7 +95,7 @@ function AjustarMapa({ pontos }) {
       // Ajusta o mapa para mostrar todos os pontos.
       mapa.fitBounds(coordenadas, { padding: [30, 30] });
     }
-  }, [pontos, mapa]);
+  }, [pontos, mapa, modoSelecao]);
 
   return null;
 }
@@ -97,6 +111,31 @@ function CentralizarLocalizacao({ localizacao }) {
       mapa.setView([localizacao.latitude, localizacao.longitude], 16);
     }
   }, [localizacao, mapa]);
+
+  return null;
+}
+
+// Captura o clique no mapa para selecionar as coordenadas de um novo ponto.
+function CapturarCliqueMapa({ modoSelecao, onSelecionarCoordenadas }) {
+  // Escuta os eventos realizados no mapa.
+  useMapEvents({
+    // Executa esta função quando o usuário clica no mapa.
+    click(evento) {
+      // Só seleciona coordenadas quando o modo de seleção está ativo.
+      if (!modoSelecao || !onSelecionarCoordenadas) {
+        return;
+      }
+
+      // Obtém a latitude e a longitude do local clicado.
+      const coordenadas = {
+        latitude: evento.latlng.lat,
+        longitude: evento.latlng.lng,
+      };
+
+      // Envia as coordenadas para o componente principal.
+      onSelecionarCoordenadas(coordenadas);
+    },
+  });
 
   return null;
 }
@@ -154,7 +193,10 @@ function abrirComoChegar(ponto, localizacao) {
 }
 
 // Componente principal responsável por exibir o mapa.
-function MapaPontos() {
+function MapaPontos({
+  modoSelecao = false,
+  onSelecionarCoordenadas,
+}) {
   // Obtém a lista completa de pontos disponibilizada pelo serviço.
   const pontos = listarPontos();
 
@@ -204,6 +246,14 @@ function MapaPontos() {
 
   return (
     <>
+      {/* Informa ao usuário quando o mapa está no modo de seleção. */}
+      {modoSelecao && (
+        <p>
+          Clique no local desejado do mapa para selecionar as coordenadas
+          do novo ponto.
+        </p>
+      )}
+
       {/* Botão que solicita a localização atual do usuário. */}
       <button onClick={obterLocalizacao}>Minha localização</button>
 
@@ -266,10 +316,19 @@ function MapaPontos() {
         />
 
         {/* Ajusta o mapa para mostrar os pontos encontrados. */}
-        <AjustarMapa pontos={pontosFiltrados} />
+        <AjustarMapa
+          pontos={pontosFiltrados}
+          modoSelecao={modoSelecao}
+        />
 
         {/* Centraliza o mapa quando a localização é obtida. */}
         <CentralizarLocalizacao localizacao={localizacao} />
+
+        {/* Escuta o clique no mapa quando o modo de seleção está ativo. */}
+        <CapturarCliqueMapa
+          modoSelecao={modoSelecao}
+          onSelecionarCoordenadas={onSelecionarCoordenadas}
+        />
 
         {/* Cria um marcador na posição atual do funcionário. */}
         {localizacao && (
@@ -291,19 +350,24 @@ function MapaPontos() {
               {/* Mostra o nome do ponto de coleta. */}
               <strong>{ponto.nome}</strong>
               <br />
+
               {/* Mostra o tipo de água do ponto. */}
               Tipo de água: {ponto.tipoAgua}
               <br />
+
               {/* Mostra o status atual do ponto. */}
               Status: {ponto.status}
               <br />
+
               {/* Mostra a referência do ponto. */}
               Referência: {ponto.referencia}
               <br />
+
               {/* Abre o Google Maps para mostrar a rota até o ponto. */}
               <button onClick={() => abrirComoChegar(ponto, localizacao)}>
                 Como chegar
               </button>
+
               {/* Exibe a distância somente quando o GPS está disponível. */}
               {localizacao && (
                 <>

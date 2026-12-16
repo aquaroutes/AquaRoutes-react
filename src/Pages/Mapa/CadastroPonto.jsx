@@ -1,105 +1,131 @@
 
-// Este arquivo é responsável pelo cadastro de novos pontos de coleta.
-//
-// Nele são implementadas as seguintes funcionalidades:
-// - Exibição do formulário de cadastro.
-// - Preenchimento dos dados do novo ponto.
-// - Seleção do tipo de água e do tipo de reservatório.
-// - Informações sobre localização e referência.
-// - Validação dos campos obrigatórios.
-// - Envio dos dados para o serviço pontoService.js.
-// - Exibição de mensagens de sucesso ou erro.
+ // Este arquivo é responsável pelo cadastro de novos pontos de coleta.
+ //
+ // Nele são implementadas as seguintes funcionalidades:
+ // - Exibição do formulário de cadastro.
+ // - Preenchimento dos dados do novo ponto.
+ // - Seleção do tipo de água e do tipo de reservatório.
+ // - Obtenção das coordenadas por GPS.
+ // - Seleção das coordenadas diretamente no mapa.
+ // - Validação dos campos obrigatórios.
+ // - Envio dos dados para o serviço pontoService.js.
+ // - Exibição de mensagens de sucesso ou erro.
 
-// Importa o useState do React para controlar os dados do formulário.
+
 import { useState } from "react";
 
-// Importa a função responsável por cadastrar novos pontos de coleta.
 import { cadastrarPonto } from "../../Services/pontoService";
+import useGeolocalizacao from "./useGeolocalizacao";
 
-// Cria o componente responsável pelo formulário de cadastro.
-export default function CadastroPonto() {
-  // Armazena os valores preenchidos pelo usuário.
-  // Cada propriedade representa um campo do formulário.
-  const [formulario, setFormulario] = useState({
-    nome: "",
-    tipoReservatorio: "",
-    tipoAgua: "",
-    latitude: "",
-    longitude: "",
-    referencia: "",
-    status: "pendente",
-  });
-
-  // Armazena mensagens que serão exibidas após uma tentativa de cadastro.
-  // Começa vazio porque ainda não ocorreu nenhuma operação.
+// Componente responsável pelo formulário de cadastro de novos pontos.
+// Recebe os dados e as funções necessárias para controlar o cadastro.
+function CadastroPonto({
+  formulario,
+  setFormulario,
+  onEscolherNoMapa,
+  onCadastroConcluido,
+}) {
+  // Armazena mensagens de sucesso ou de validação do formulário.
   const [mensagem, setMensagem] = useState("");
 
-  // Esta função atualiza os dados do formulário sempre que
-  // o usuário modifica algum campo.
+  // Importa os estados e a função responsável pelo GPS.
+  const { carregando, erro, obterLocalizacao } = useGeolocalizacao();
+
+  // Atualiza o estado do formulário conforme o usuário preenche os campos.
   function atualizarCampo(evento) {
-    // Identifica o campo alterado e o valor digitado.
     const { name, value } = evento.target;
 
-    // Atualiza somente o campo modificado, mantendo os demais valores.
     setFormulario((anterior) => ({
       ...anterior,
       [name]: value,
     }));
   }
 
-  // Esta função é executada quando o usuário envia o formulário.
+  // Busca a localização atual do usuário e preenche as coordenadas.
+  function preencherComGPS() {
+    // Limpa mensagens anteriores.
+    setMensagem("");
+
+    // Solicita a localização e atualiza o formulário quando o GPS responder.
+    obterLocalizacao((coordenadas) => {
+      setFormulario((anterior) => ({
+        ...anterior,
+        latitude: String(coordenadas.latitude),
+        longitude: String(coordenadas.longitude),
+      }));
+
+      // Informa que as coordenadas foram obtidas.
+      setMensagem("Coordenadas obtidas pelo GPS!");
+    });
+  }
+
+  // Valida os dados e realiza o cadastro do novo ponto.
   function salvarPonto(evento) {
     // Impede que o envio do formulário recarregue a página.
     evento.preventDefault();
 
+    // Limpa mensagens anteriores.
+    setMensagem("");
+
+    // Obtém os campos obrigatórios do formulário.
+    const {
+      nome,
+      tipoAgua,
+      latitude,
+      longitude,
+    } = formulario;
+
     // Verifica se os campos obrigatórios foram preenchidos.
     if (
-      !formulario.nome.trim() ||
-      !formulario.tipoAgua ||
-      !formulario.latitude ||
-      !formulario.longitude
+      !nome.trim() ||
+      !tipoAgua ||
+      !latitude.trim() ||
+      !longitude.trim()
     ) {
-      // Exibe uma mensagem caso algum campo obrigatório esteja vazio.
       setMensagem("Preencha todos os campos obrigatórios.");
       return;
     }
 
-    // Converte os valores das coordenadas de texto para números.
-    const latitude = Number(formulario.latitude);
-    const longitude = Number(formulario.longitude);
+    // Converte as coordenadas de texto para números.
+    const latitudeNumerica = Number(latitude);
+    const longitudeNumerica = Number(longitude);
 
-    // Verifica se a latitude é um número válido
-    // e está dentro do intervalo permitido, entre -90 e 90.
-    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+    // Verifica se a latitude está dentro dos limites geográficos válidos.
+    if (
+      !Number.isFinite(latitudeNumerica) ||
+      latitudeNumerica < -90 ||
+      latitudeNumerica > 90
+    ) {
       setMensagem("Informe uma latitude válida.");
       return;
     }
 
-    // Verifica se a longitude é um número válido
-    // e está dentro do intervalo permitido, entre -180 e 180.
-    if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    // Verifica se a longitude está dentro dos limites geográficos válidos.
+    if (
+      !Number.isFinite(longitudeNumerica) ||
+      longitudeNumerica < -180 ||
+      longitudeNumerica > 180
+    ) {
       setMensagem("Informe uma longitude válida.");
       return;
     }
 
-    // Tenta realizar o cadastro do novo ponto.
     try {
-      // Envia os dados preenchidos para a função cadastrarPonto().
-      // As coordenadas são enviadas como números.
-      // Se o tipo de reservatório não for informado, será armazenado como null.
+      // Envia os dados validados para a função responsável pelo cadastro.
       cadastrarPonto({
         ...formulario,
-        latitude,
-        longitude,
+        latitude: latitudeNumerica,
+        longitude: longitudeNumerica,
+
+        // Salva os campos opcionais sem espaços desnecessários.
         tipoReservatorio: formulario.tipoReservatorio.trim() || null,
         referencia: formulario.referencia.trim(),
       });
 
-      // Informa que o cadastro foi realizado com sucesso.
+      // Informa que o cadastro foi realizado.
       setMensagem("Ponto cadastrado com sucesso!");
 
-      // Limpa os campos do formulário após o cadastro.
-      // O status volta ao valor inicial: pendente.
+      // Limpa os campos para permitir um novo cadastro.
       setFormulario({
         nome: "",
         tipoReservatorio: "",
@@ -109,24 +135,28 @@ export default function CadastroPonto() {
         referencia: "",
         status: "pendente",
       });
-    } catch (erro) {
-      // Registra o erro no console para facilitar a identificação do problema.
-      console.error("Erro ao cadastrar ponto:", erro);
 
-      // Informa ao usuário que não foi possível salvar o ponto.
+      // Solicita ao componente principal que limpe as coordenadas anteriores.
+      if (onCadastroConcluido) {
+        onCadastroConcluido();
+      }
+    } catch (erroCadastro) {
+      // Registra o erro no console para facilitar a identificação do problema.
+      console.error("Erro ao cadastrar ponto:", erroCadastro);
+
+      // Exibe uma mensagem de erro para o usuário.
       setMensagem("Não foi possível cadastrar o ponto.");
     }
   }
 
-  // Define os elementos que serão exibidos na tela de cadastro.
   return (
     <section>
-      {/* Título que identifica a finalidade da página. */}
-      <h2>Cadastrar ponto de coleta</h2>
+      {/* Título da tela de cadastro. */}
+      <h2>Cadastrar ponto de água</h2>
 
-      {/* Formulário que recebe as informações do novo ponto. */}
+      {/* Formulário responsável por receber os dados do novo ponto. */}
       <form onSubmit={salvarPonto}>
-        {/* Campo utilizado para informar o nome do ponto de coleta. */}
+        {/* Campo para informar o nome do ponto. */}
         <label htmlFor="nome">Nome do ponto *</label>
         <input
           id="nome"
@@ -137,25 +167,7 @@ export default function CadastroPonto() {
           required
         />
 
-        {/* Campo utilizado para selecionar o tipo de água do ponto. */}
-        <label htmlFor="tipoAgua">Tipo de água *</label>
-        <select
-          id="tipoAgua"
-          name="tipoAgua"
-          value={formulario.tipoAgua}
-          onChange={atualizarCampo}
-          required
-        >
-          {/* Opção inicial para orientar o preenchimento. */}
-          <option value="">Selecione</option>
-
-          {/* Tipos de água utilizados no projeto. */}
-          <option value="tratada">Tratada</option>
-          <option value="bruta">Bruta</option>
-          <option value="poco">Poço</option>
-        </select>
-
-        {/* Campo para informar o tipo de reservatório ou local. */}
+        {/* Campo opcional para informar o tipo de reservatório. */}
         <label htmlFor="tipoReservatorio">Tipo de reservatório</label>
         <input
           id="tipoReservatorio"
@@ -163,10 +175,20 @@ export default function CadastroPonto() {
           type="text"
           value={formulario.tipoReservatorio}
           onChange={atualizarCampo}
-          placeholder="Ex.: Escola, Rio ou Açude"
         />
 
-        {/* Campo para informar a latitude geográfica do ponto. */}
+        {/* Campo obrigatório para informar o tipo de água. */}
+        <label htmlFor="tipoAgua">Tipo de água *</label>
+        <input
+          id="tipoAgua"
+          name="tipoAgua"
+          type="text"
+          value={formulario.tipoAgua}
+          onChange={atualizarCampo}
+          required
+        />
+
+        {/* Campo para informar a latitude do ponto. */}
         <label htmlFor="latitude">Latitude *</label>
         <input
           id="latitude"
@@ -178,7 +200,7 @@ export default function CadastroPonto() {
           required
         />
 
-        {/* Campo para informar a longitude geográfica do ponto. */}
+        {/* Campo para informar a longitude do ponto. */}
         <label htmlFor="longitude">Longitude *</label>
         <input
           id="longitude"
@@ -190,17 +212,41 @@ export default function CadastroPonto() {
           required
         />
 
-        {/* Campo para descrever uma referência que facilite encontrar o ponto. */}
-        <label htmlFor="referencia">Referência</label>
+        {/* Botões para obter as coordenadas automaticamente ou pelo mapa. */}
+        <div>
+          {/* Solicita a localização atual pelo GPS. */}
+          <button
+            type="button"
+            onClick={preencherComGPS}
+            disabled={carregando}
+          >
+            {carregando
+              ? "Buscando localização..."
+              : "Usar minha localização"}
+          </button>
+
+          {/* Abre o mapa para que o usuário escolha o local com um clique. */}
+          <button
+            type="button"
+            onClick={onEscolherNoMapa}
+          >
+            Escolher no mapa
+          </button>
+        </div>
+
+        {/* Apresenta mensagens de erro relacionadas à localização. */}
+        {erro && <p>{erro}</p>}
+
+        {/* Campo opcional para descrever um ponto de referência. */}
+        <label htmlFor="referencia">Ponto de referência</label>
         <textarea
           id="referencia"
           name="referencia"
           value={formulario.referencia}
           onChange={atualizarCampo}
-          placeholder="Descreva como encontrar o ponto."
         />
 
-        {/* Campo para definir o status inicial do ponto de coleta. */}
+        {/* Permite definir a situação atual do ponto cadastrado. */}
         <label htmlFor="status">Status</label>
         <select
           id="status"
@@ -208,18 +254,20 @@ export default function CadastroPonto() {
           value={formulario.status}
           onChange={atualizarCampo}
         >
-          {/* Opções de status utilizadas no projeto. */}
           <option value="pendente">Pendente</option>
-          <option value="atrasado">Atrasado</option>
           <option value="visitado_hoje">Visitado hoje</option>
+          <option value="atrasado">Atrasado</option>
         </select>
 
-        {/* Botão responsável por enviar os dados para o cadastro. */}
+        {/* Envia os dados para a função de cadastro. */}
         <button type="submit">Cadastrar ponto</button>
       </form>
 
-      {/* Exibe uma mensagem informando o resultado da tentativa de cadastro. */}
+      {/* Exibe mensagens de sucesso ou validação. */}
       {mensagem && <p>{mensagem}</p>}
     </section>
   );
 }
+
+// Exporta o componente para utilização no App.jsx.
+export default CadastroPonto;

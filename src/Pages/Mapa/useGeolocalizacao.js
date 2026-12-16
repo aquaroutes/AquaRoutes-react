@@ -9,91 +9,80 @@
 // - O retorno das coordenadas para utilização no mapa.
 
 // Importa o useState do React para armazenar e atualizar informações.
+
 import { useState } from "react";
 
-// Este hook personalizado é responsável por controlar a localização
-// geográfica do usuário utilizando a API disponibilizada pelo navegador.
-export default function useGeolocalizacao() {
-  // Guarda a latitude e a longitude do usuário.
-  // O valor inicial é null porque ainda não temos as coordenadas.
+// Hook responsável por obter e controlar a localização geográfica do usuário.
+function useGeolocalizacao() {
+  // Armazena as coordenadas atuais do usuário.
   const [localizacao, setLocalizacao] = useState(null);
 
-  // Controla se o navegador está buscando a localização.
-  // false significa que nenhuma busca está acontecendo.
+  // Indica se o navegador ainda está buscando a localização.
   const [carregando, setCarregando] = useState(false);
 
-  // Guarda uma mensagem caso aconteça algum problema.
-  // O valor inicial é null porque ainda não existe erro.
-  const [erro, setErro] = useState(null);
+  // Armazena mensagens de erro relacionadas ao GPS.
+  const [erro, setErro] = useState("");
 
-  // Função responsável por solicitar a localização atual do usuário.
-  function obterLocalizacao() {
-    // Verifica se o navegador oferece suporte à Geolocalização.
+  // Solicita a localização atual do dispositivo.
+  // A função onSucesso permite executar uma ação quando as coordenadas forem recebidas.
+  function obterLocalizacao(onSucesso) {
+    // Verifica se o navegador oferece suporte à geolocalização.
     if (!navigator.geolocation) {
-      setErro("Seu navegador não oferece suporte à localização.");
+      setErro("Seu navegador não suporta geolocalização.");
       return;
     }
 
-    // Informa que a busca pela localização começou.
+    // Inicia o carregamento e limpa erros anteriores.
     setCarregando(true);
+    setErro("");
 
-    // Remove uma possível mensagem de erro de uma tentativa anterior.
-    setErro(null);
-
-    // Solicita ao navegador as coordenadas atuais do dispositivo.
+    // Solicita a posição atual do dispositivo.
     navigator.geolocation.getCurrentPosition(
-      // Esta função é executada quando a localização é obtida.
       (posicao) => {
-        // Salva a latitude e a longitude retornadas pelo navegador.
-        setLocalizacao({
+        // Separa latitude e longitude recebidas pelo GPS.
+        const coordenadas = {
           latitude: posicao.coords.latitude,
           longitude: posicao.coords.longitude,
-        });
+        };
 
-        // Finaliza o carregamento porque a localização foi obtida.
-        setCarregando(false);
-      },
+        // Atualiza a localização armazenada no hook.
+        setLocalizacao(coordenadas);
 
-      // Esta função é executada quando ocorre algum problema na localização.
-      (erroGPS) => {
-        // Finaliza o carregamento porque a tentativa terminou.
+        // Finaliza o carregamento.
         setCarregando(false);
 
-        // Verifica o código do erro retornado pelo navegador.
-        if (erroGPS.code === 1) {
-          // Erro 1: o usuário não autorizou o acesso à localização.
-          setErro("Permissão de localização negada.");
-        } else if (erroGPS.code === 2) {
-          // Erro 2: o dispositivo não conseguiu determinar a localização.
-          // Pode acontecer quando o GPS está desligado ou sem sinal.
-          setErro(
-            "Localização indisponível. Verifique se o GPS do dispositivo está ativado.",
-          );
-        } else if (erroGPS.code === 3) {
-          // Erro 3: o navegador demorou demais para obter a localização.
-          setErro("O tempo para obter sua localização terminou.");
-        } else {
-          // Trata qualquer outro erro que não tenha sido identificado.
-          setErro("Ocorreu um erro ao buscar sua localização.");
+        // Executa a função de sucesso, caso ela tenha sido informada.
+        if (onSucesso) {
+          onSucesso(coordenadas);
         }
       },
 
-      // Configura como o navegador deve realizar a busca da localização.
-      {
-        // Solicita a maior precisão possível, quando disponível.
-        enableHighAccuracy: true,
+      (erroGPS) => {
+        // Finaliza o carregamento quando ocorre algum erro.
+        setCarregando(false);
 
-        // Define o tempo máximo de espera em 10 segundos.
-        timeout: 10000,
-
-        // Não permite utilizar uma localização antiga armazenada.
-        maximumAge: 0,
+        // Identifica o motivo do erro e apresenta uma mensagem adequada.
+        if (erroGPS.code === 1) {
+          setErro("Permissão de localização negada.");
+        } else if (erroGPS.code === 2) {
+          setErro("Localização indisponível. Verifique o GPS.");
+        } else if (erroGPS.code === 3) {
+          setErro("Tempo esgotado ao buscar a localização.");
+        } else {
+          setErro("Não foi possível obter sua localização.");
+        }
       },
+
+      // Define as configurações da solicitação de localização.
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
+      }
     );
   }
 
-  // Retorna os estados e a função para que outros componentes
-  // possam utilizar essas informações, como o componente do mapa.
+  // Disponibiliza os estados e a função para os componentes que utilizarem o hook.
   return {
     localizacao,
     carregando,
@@ -101,3 +90,6 @@ export default function useGeolocalizacao() {
     obterLocalizacao,
   };
 }
+
+// Permite importar o hook em outros arquivos.
+export default useGeolocalizacao;
