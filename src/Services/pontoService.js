@@ -1,7 +1,6 @@
 
 // Este arquivo é responsável por organizar o acesso aos dados dos pontos de coleta.
 //
-<<<<<<< HEAD
 // Nele será implementado:
 // - A leitura dos pontos disponíveis na pasta dados-demo.
 // - A função para listar todos os pontos de coleta.
@@ -9,7 +8,6 @@
 
 // - Futuramente, a comunicação com a API para cadastrar e consultar pontos.
 
-=======
 // Nele são realizadas as seguintes funcionalidades:
 // - Leitura dos pontos demonstrativos do arquivo JSON.
 // - Listagem dos pontos cadastrados.
@@ -82,4 +80,4 @@ export function cadastrarPonto(dadosPonto) {
   // Retorna o ponto cadastrado.
   return novoPonto;
 }
->>>>>>> origin/lavinia-mapa
+
