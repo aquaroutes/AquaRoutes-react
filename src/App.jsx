@@ -1,17 +1,9 @@
 import { useState } from "react";
 import FormularioColeta from "./Pages/Coletas/FormularioColeta";
 import ColetasPendentes from "./Pages/Coletas/ColetasPendentes";
-
-export default function App() {
-  const [pagina, setPagina] = useState("formulario");
-
 // App.jsx (provisório): por enquanto só mostra a tela de histórico.
 // Quando a Pessoa 1 criar as rotas, use <ListaHistorico /> na rota /historico.
 // import ListaHistorico from './Pages/Historico/ListaHistorico.jsx';
-
-
-import { useState } from "react";
-
 import MapaPontos from "./Pages/Mapa/MapaPontos";
 import CadastroPonto from "./Pages/Mapa/CadastroPonto";
 
@@ -29,6 +21,7 @@ const formularioInicial = {
 // Componente principal da aplicação.
 // Controla qual tela será exibida e compartilha os dados entre os componentes.
 function App() {
+  const [pagina, setPagina] = useState("formulario");
 
   // Guarda a tela atualmente exibida.
   // A aplicação começa mostrando o mapa.
@@ -79,6 +72,7 @@ function App() {
       <nav>
         <button onClick={() => setPagina("formulario")}>
           Nova coleta
+        </button>
     <main>
       {/* Menu responsável pela navegação entre as telas. */}
       <nav>
@@ -103,8 +97,6 @@ function App() {
         <ColetasPendentes />
       )}
     </main>
-  );
-}
 
         {/* Abre o formulário para cadastrar um novo ponto. */}
         <button
@@ -138,6 +130,6 @@ function App() {
   );
 
 }
+
 // Exporta o componente principal para iniciar a aplicação.
 export default App;
-
