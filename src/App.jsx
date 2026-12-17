@@ -1,3 +1,9 @@
+import { useState } from "react";
+import FormularioColeta from "./Pages/Coletas/FormularioColeta";
+import ColetasPendentes from "./Pages/Coletas/ColetasPendentes";
+
+export default function App() {
+  const [pagina, setPagina] = useState("formulario");
 
 // App.jsx (provisório): por enquanto só mostra a tela de histórico.
 // Quando a Pessoa 1 criar as rotas, use <ListaHistorico /> na rota /historico.
@@ -70,6 +76,10 @@ function App() {
 
   return (
     <main>
+      <nav>
+        <button onClick={() => setPagina("formulario")}>
+          Nova coleta
+    <main>
       {/* Menu responsável pela navegação entre as telas. */}
       <nav>
         {/* Exibe o mapa e desativa o modo de seleção. */}
@@ -81,6 +91,20 @@ function App() {
         >
           Ver mapa
         </button>
+
+        <button onClick={() => setPagina("pendentes")}>
+          Coletas pendentes
+        </button>
+      </nav>
+
+      {pagina === "formulario" ? (
+        <FormularioColeta />
+      ) : (
+        <ColetasPendentes />
+      )}
+    </main>
+  );
+}
 
         {/* Abre o formulário para cadastrar um novo ponto. */}
         <button
